@@ -11,6 +11,14 @@ SLEEP_INTERVAL=120
 LOG_FILE="/var/log/horde_monitor.log"
 HORDE_URL="https://aihorde.net/api/v2/workers"
 
+# Ensure the log file exists and has the correct permissions
+initialize_log_file() {
+    if [ ! -f "$LOG_FILE" ]; then
+        touch "$LOG_FILE"
+        chmod 644 "$LOG_FILE"
+    fi
+}
+
 # Function to log messages with a timestamp
 log_message() {
     local message="$1"
@@ -44,6 +52,9 @@ restart_process() {
     bash "$SCRIPT_PATH" &
     log_message "Process restarted."
 }
+
+# Initialize the log file
+initialize_log_file
 
 # Main loop that checks for the worker name and handles process management
 while true; do
